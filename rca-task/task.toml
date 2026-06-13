@@ -1,0 +1,33 @@
+[metadata]
+author_name = "Frederick Darrell Gibson"
+author_email = "[changyolchon@gmail.com]"
+author_organization = "Independent Research"
+
+difficulty_explanation = "Requires complex integration of causal discovery (PC algorithm), constraints-based graph pruning, time-lagged cross-correlation edge weighting, and custom reverse PageRank-style random walks for root cause localization."
+
+solution_explanation = "The solution reads time-series sensor data, establishes a normal baseline to discover the causal graph skeleton using the PC algorithm (with Fisher-Z tests), prunes forbidden physical paths using domain knowledge, computes time-lagged Pearson correlation coefficients specifically during the anomaly window to weight edges, and localizes the root cause using a custom PageRank power iteration over the normalized transpose of the adjacency matrix."
+
+verification_explanation = "The verification suite programmatically parses the generated report.json file to verify the correctness of the identified root cause sensor and asserts that the final weighted adjacency matrix adheres strictly to all specified physical domain constraints (zeroing out forbidden paths)."
+
+category = "machine_learning"
+
+tags = [
+"python",
+"reliability-engineering",
+"time-series",
+"causal-discovery",
+"root-cause-analysis"
+]
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1200.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
